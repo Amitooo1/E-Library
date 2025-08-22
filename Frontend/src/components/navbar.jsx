@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Login from "../components/login"
+import Logout from "./logout";
+import { useAuth } from "../context/authProvider";
 function Navbar() {
+  const[authUser,setAuthUser]=useAuth()
   const [sticky, setSticky] = useState(false);
 
   // theme state: read from localStorage initially
@@ -8,6 +11,7 @@ function Navbar() {
     () => localStorage.getItem("theme") || "light"
   );
 
+  
   // ref for the fixed wrapper if you need direct DOM access later
   const navWrapperRef = useRef(null);
 
@@ -85,7 +89,7 @@ function Navbar() {
                 {navItems}
               </ul>
             </div>
-            <a className="text-2xl font-bold cursor-pointer">Bookstore</a>
+            <a className="text-2xl font-bold cursor-pointer">E-Books</a>
           </div>
 
           {/* Right Section */}
@@ -132,12 +136,14 @@ function Navbar() {
             </div>
 
             {/* Login Button */}
+            {authUser?<Logout />:
             <div>
               <a className="bg-black text-white px-3 py-2 rounded-md hover:bg-slate-800 duration-300 cursor-pointer"
               onClick={()=>document.getElementById("my_modal_3").showModal()}
               >Login</a>
               <Login />
             </div>
+            }
           </div>
         </div>
       </div>

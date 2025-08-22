@@ -1,15 +1,41 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Login from './login';
 import { useForm } from 'react-hook-form';
+import axios from 'axios';
+import toast from 'react-hot-toast';
 
 function SignUp() {
+  const location =useLocation();
+  const navigate = useNavigate();
+  const from = location.state?.from?.pathname || "/";
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm()
-  const onSubmit = (data) => console.log(data);
+  const onSubmit =async (data) => {
+    const userInfo={
+      fullname:data.fullname,
+      email:data.email,
+      password:data.password
+    }
+    await axios.post("http://localhost:3000/user/signup",userInfo)
+    .then((res)=>{
+      if(res.data){
+        toast.success("Signup Successfully");
+        navigate(from,{replace:true});
+        
+      }
+      localStorage.setItem("users",JSON.stringify(res.data.user)); 
+    }).catch((err)=>{
+      if(err.response){
+        console.log(err);
+        toast.error("Error: " + err.response.data.message);
+      }
+    })
+  };
   return (
     <div className="modal modal-open flex items-center justify-center">
       <div className="modal-box w-[600px] relative">
@@ -31,10 +57,10 @@ function SignUp() {
             type="text"
             placeholder="Enter your Full Name"
             className="w-full px-3 py-1 border rounded-md outline-none"
-            {...register("name", { required: true })}
+            {...register("fullname", { required: true })}
           />
           <br />
-            {errors.name && <span className='text-red-500'>This field is required</span>}
+            {errors.fullname && <span className='text-red-500'>This field is required</span>}
         </div>
 
         {/* Email */}

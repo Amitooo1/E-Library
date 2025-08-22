@@ -8,11 +8,10 @@ function Banner() {
         <div className='max-w-screen-2xl container mx-auto lg:px-20 px-6 flex flex-col lg:flex-row'>
             <div className='lg:order-1 order-2 w-full lg:w-1/2 mt-12 lg:mt-32'>
                 <div className='space-y-12'>
-                    <h1 className='text-4xl font-bold'>Hello, welcome here to learn something <span className='text-pink-500'>new everyday!!!</span></h1>
+                    <h1 className='text-4xl font-bold'>Instantly read free eBooks or subscribe for more power-packed content. <br /> <span className='text-pink-500'>"No ads. Just books."</span></h1>
                     <p className='text-xl'>
-                        uie for foaienofi aoeidjfoidj fowjf,
-                        oijewpofiwj0efj sofi sjpod fspoj aoeidjfoidj
-                        aefer e ewfrwoid iwj oj
+                        Discover a curated library of eBooks designed to help you learn, grow, and thrive.
+                        Whether you're just exploring or ready to go deep, your reading journey starts here...
                     </p>
                     <label className="input w-full validator  dark:bg-slate-900">
                     <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -30,9 +29,9 @@ function Banner() {
                     <input type="email" placeholder="Enter your e-mail to login" required />
                     </label>
                     <div className="validator-hint hidden">Enter valid email address</div>
-                    <div>
-                        <button className="btn btn-secondary">Secondary</button>
-                    </div>
+                    
+                    <button className="btn btn-secondary">Get started</button>
+                    
                 </div>
             </div>
             <div  className='order-1 lg:w-1/2 w-full'>

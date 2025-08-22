@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import Course from "../components/Course"
 
 function Courses() {
+  
   return (
     
     <>  
